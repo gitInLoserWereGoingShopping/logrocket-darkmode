@@ -1,0 +1,20 @@
+{
+  "name": "LogRocket Neon Dark Mode Toggle",
+  "description": "Neon purple/teal dark mode with a moon/sun toggle for LogRocket blog pages.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "action": {
+    "default_title": "LogRocket Dark Mode"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://blog.logrocket.com/*",
+        "https://logrocket.com/blog/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

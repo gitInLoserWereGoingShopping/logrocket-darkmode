@@ -1,0 +1,446 @@
+:root {
+  --dm-bg: #0b0612;
+  --dm-surface: #140a22;
+  --dm-surface-2: #1b0f2e;
+  --dm-surface-3: #24163a;
+  --dm-border: #3a1b5b;
+  --dm-text: #f2e9ff;
+  --dm-muted: #c9b7ee;
+  --dm-neon: #b765ff;
+  --dm-neon-strong: #d38cff;
+  --dm-link: #c77dff;
+  --dm-link-hover: #f2b3ff;
+  --dm-accent-teal: #4dffe3;
+  --dm-accent-teal-2: #2de7c5;
+  --dm-code-bg: #12081e;
+  --dm-code-text: #f4e9ff;
+  --dm-shadow: 0 18px 40px rgba(7, 3, 14, 0.6);
+}
+
+/* Toggle button base styles (always on) */
+.lr-theme-toggle {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(118, 74, 188, 0.35);
+  background: linear-gradient(135deg, #f7f0ff, #e7fff9);
+  color: #5b2b8a;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background 320ms ease;
+  box-shadow: 0 8px 20px rgba(118, 74, 188, 0.2);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .lr-theme-toggle {
+    top: auto;
+    bottom: 18px;
+    right: 18px;
+  }
+}
+
+.lr-theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    rgba(77, 255, 227, 0.35),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.lr-theme-toggle:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(118, 74, 188, 0.3);
+}
+
+.lr-theme-toggle:hover::after {
+  opacity: 1;
+}
+
+.lr-theme-toggle:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: 0 6px 14px rgba(118, 74, 188, 0.25);
+}
+
+.lr-theme-toggle:focus-visible {
+  outline: 2px solid #7b3cff;
+  outline-offset: 2px;
+}
+
+.lr-theme-toggle .icon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 350ms ease;
+}
+
+.lr-theme-toggle .icon--sun {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.4);
+}
+
+.lr-theme-toggle .icon--moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+html[data-theme="dark"] .lr-theme-toggle {
+  background: linear-gradient(135deg, #1a0c2c, #0f1a19);
+  border-color: var(--dm-border);
+  color: var(--dm-accent-teal);
+  box-shadow: 0 10px 28px rgba(77, 255, 227, 0.18);
+}
+
+html[data-theme="dark"] .lr-theme-toggle .icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+html[data-theme="dark"] .lr-theme-toggle .icon--moon {
+  opacity: 0;
+  transform: rotate(120deg) scale(0.4);
+}
+
+.lr-theme-toggle.is-animating {
+  animation: themeTogglePulse 420ms ease;
+}
+
+@keyframes themeTogglePulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Dark mode styles (activate by html[data-theme="dark"]) */
+:where(html.dark-mode, html[data-theme="dark"]) html,
+:where(html.dark-mode, html[data-theme="dark"]) body {
+  color-scheme: dark;
+  background-color: var(--dm-bg) !important;
+  background-image:
+    radial-gradient(
+      1100px circle at 12% -12%,
+      rgba(183, 101, 255, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px circle at 88% 8%,
+      rgba(159, 107, 255, 0.16),
+      transparent 60%
+    ) !important;
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body,
+:where(html.dark-mode, html[data-theme="dark"]) body #page,
+:where(html.dark-mode, html[data-theme="dark"]) body #content,
+:where(html.dark-mode, html[data-theme="dark"]) body #primary,
+:where(html.dark-mode, html[data-theme="dark"]) body .site,
+:where(html.dark-mode, html[data-theme="dark"]) body .site-content,
+:where(html.dark-mode, html[data-theme="dark"]) body .site-main,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-site-blocks,
+:where(html.dark-mode, html[data-theme="dark"]) body .entry-content,
+:where(html.dark-mode, html[data-theme="dark"]) body .content-area,
+:where(html.dark-mode, html[data-theme="dark"]) body .page,
+:where(html.dark-mode, html[data-theme="dark"]) body .single,
+:where(html.dark-mode, html[data-theme="dark"]) body .post {
+  background-color: var(--dm-bg) !important;
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body * {
+  border-color: var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body a {
+  color: var(--dm-link);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body a:hover {
+  color: var(--dm-link-hover);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body h1,
+:where(html.dark-mode, html[data-theme="dark"]) body h2,
+:where(html.dark-mode, html[data-theme="dark"]) body h3,
+:where(html.dark-mode, html[data-theme="dark"]) body h4,
+:where(html.dark-mode, html[data-theme="dark"]) body h5,
+:where(html.dark-mode, html[data-theme="dark"]) body h6 {
+  color: var(--dm-text);
+  text-shadow: 0 0 18px rgba(183, 101, 255, 0.18);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body #the-content-container,
+:where(html.dark-mode, html[data-theme="dark"]) body .content-max-width,
+:where(html.dark-mode, html[data-theme="dark"]) body .sidebar-container,
+:where(html.dark-mode, html[data-theme="dark"]) body .lr-content,
+:where(html.dark-mode, html[data-theme="dark"]) body .article-post,
+:where(html.dark-mode, html[data-theme="dark"]) body main,
+:where(html.dark-mode, html[data-theme="dark"]) body article,
+:where(html.dark-mode, html[data-theme="dark"]) body section {
+  background-color: transparent;
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body p,
+:where(html.dark-mode, html[data-theme="dark"]) body li,
+:where(html.dark-mode, html[data-theme="dark"]) body dt,
+:where(html.dark-mode, html[data-theme="dark"]) body dd,
+:where(html.dark-mode, html[data-theme="dark"]) body figcaption {
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body #nav-bar-container,
+:where(html.dark-mode, html[data-theme="dark"]) body #nav-bar {
+  background: var(--dm-surface);
+  box-shadow: var(--dm-shadow);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .menu,
+:where(html.dark-mode, html[data-theme="dark"]) body .sub-menu {
+  background: var(--dm-surface-2);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .menu a,
+:where(html.dark-mode, html[data-theme="dark"]) body .sub-menu a {
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .metrics-banner {
+  background: linear-gradient(90deg, #6a24ff, #b765ff);
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .metrics-banner h6 {
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .nav-bar-cta a {
+  background: linear-gradient(90deg, var(--dm-neon), var(--dm-accent-teal));
+  color: #0b0612;
+  box-shadow: 0 0 18px rgba(77, 255, 227, 0.35);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body #post-date,
+:where(html.dark-mode, html[data-theme="dark"]) body #post-author-desc,
+:where(html.dark-mode, html[data-theme="dark"]) body #post-author-name {
+  color: var(--dm-muted);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body #post-header {
+  background: transparent;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .toc-container {
+  background: var(--dm-surface-2);
+  box-shadow: var(--dm-shadow);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .toc-header {
+  border-bottom: 1px solid var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .toc-title,
+:where(html.dark-mode, html[data-theme="dark"]) body .toc-header i {
+  color: var(--dm-accent-teal);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .toc a {
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .toc a:hover {
+  color: var(--dm-accent-teal-2);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .replay-box,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-gutter,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-dev-top--card,
+:where(html.dark-mode, html[data-theme="dark"]) body .post-tags,
+:where(html.dark-mode, html[data-theme="dark"]) body .share-buttons,
+:where(html.dark-mode, html[data-theme="dark"]) body .post-card,
+:where(html.dark-mode, html[data-theme="dark"]) body .post-list,
+:where(html.dark-mode, html[data-theme="dark"]) body .ad-inserter,
+:where(html.dark-mode, html[data-theme="dark"]) body .ad-inserter-block,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-group,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-column,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-table,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-quote,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-pullquote,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-code,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-preformatted {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border-color: var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-dev-top--cta,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-gutter--cta,
+:where(html.dark-mode, html[data-theme="dark"]) body .replay-box .mktoButton,
+:where(html.dark-mode, html[data-theme="dark"]) body .replay-box button,
+:where(html.dark-mode, html[data-theme="dark"])
+  body
+  .replay-box
+  input[type="submit"] {
+  background: linear-gradient(90deg, var(--dm-neon), var(--dm-accent-teal));
+  color: #0b0612;
+  border-color: transparent;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-dev-top--blurb h2,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-dev-top--blurb h3,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-gutter--top,
+:where(html.dark-mode, html[data-theme="dark"]) body .plug-gutter--bottom {
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre,
+:where(html.dark-mode, html[data-theme="dark"]) body code {
+  background: var(--dm-code-bg);
+  color: var(--dm-code-text);
+  border: 1px solid var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-preformatted {
+  background: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre code {
+  background: transparent !important;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre code {
+  color: var(--dm-code-text);
+  text-shadow: 0 0 8px rgba(183, 101, 255, 0.12);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre .pln {
+  color: #e9defc;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre .pun {
+  color: #7af5d8;
+  text-shadow: 0 0 6px rgba(122, 245, 216, 0.35);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre .kwd {
+  color: #b28bff;
+  text-shadow: 0 0 6px rgba(178, 139, 255, 0.25);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body pre .typ {
+  color: #ff8fd1;
+  text-shadow: 0 0 6px rgba(255, 143, 209, 0.2);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body code {
+  background: rgba(18, 8, 30, 0.85);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body p code,
+:where(html.dark-mode, html[data-theme="dark"]) body li code,
+:where(html.dark-mode, html[data-theme="dark"]) body td code,
+:where(html.dark-mode, html[data-theme="dark"]) body th code,
+:where(html.dark-mode, html[data-theme="dark"]) body figcaption code,
+:where(html.dark-mode, html[data-theme="dark"]) body a code {
+  color: var(--dm-accent-teal);
+  background: transparent !important;
+  text-shadow:
+    0 0 6px rgba(77, 255, 227, 0.45),
+    0 0 16px rgba(183, 101, 255, 0.2);
+  border-color: rgba(77, 255, 227, 0.35);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-code,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-code code,
+:where(html.dark-mode, html[data-theme="dark"]) body .wp-block-preformatted {
+  color: var(--dm-code-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-comment,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-quote {
+  color: #a99bcf;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-keyword,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-selector-tag,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-literal,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-title,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-section {
+  color: var(--dm-neon-strong);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-string,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-attr,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-number,
+:where(html.dark-mode, html[data-theme="dark"]) body .hljs-regexp {
+  color: var(--dm-accent-teal);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body #replay-signup,
+:where(html.dark-mode, html[data-theme="dark"]) body .replay-signup,
+:where(html.dark-mode, html[data-theme="dark"]) body #replay-signup * {
+  background: transparent !important;
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body blockquote {
+  background: var(--dm-surface-2);
+  border-left: 4px solid var(--dm-accent-teal);
+  color: var(--dm-text);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body table {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+  border: 1px solid var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body th,
+:where(html.dark-mode, html[data-theme="dark"]) body td {
+  border-color: var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body hr {
+  border-color: var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body input,
+:where(html.dark-mode, html[data-theme="dark"]) body textarea,
+:where(html.dark-mode, html[data-theme="dark"]) body select {
+  background: var(--dm-surface-3);
+  color: var(--dm-text);
+  border: 1px solid var(--dm-border);
+}
+
+:where(html.dark-mode, html[data-theme="dark"]) body ::selection {
+  background: rgba(183, 101, 255, 0.35);
+  color: var(--dm-text);
+}
